@@ -2,6 +2,20 @@ cmake_minimum_required(VERSION 3.16)
 
 project(VikingUnderwaterDrone VERSION 0.1 LANGUAGES CXX)
 
+include(FetchContent)
+
+set(SDL_SHARED ON CACHE BOOL "Build SDL3 shared library")
+set(SDL_STATIC OFF CACHE BOOL "Build SDL3 static library")
+
+FetchContent_Declare(
+    SDL3
+    GIT_REPOSITORY https://github.com/libsdl-org/SDL.git
+    GIT_TAG release-3.4.22
+    GIT_SHALLOW TRUE
+)
+
+FetchContent_MakeAvailable(SDL3)
+
 set(CMAKE_AUTOUIC ON)
 set(CMAKE_AUTOMOC ON)
 set(CMAKE_AUTORCC ON)
@@ -11,10 +25,6 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 find_package(QT NAMES Qt6 Qt5 REQUIRED COMPONENTS Widgets Network)
 find_package(Qt${QT_VERSION_MAJOR} REQUIRED COMPONENTS Widgets Network)
-
-set(SDL3_DIR "C:/ThirdPartyLibraries/SDL3-3.4.22/cmake")
-
-find_package(SDL3 CONFIG REQUIRED)
 
 set(PROJECT_SOURCES
         main.cpp
