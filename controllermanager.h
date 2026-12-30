@@ -16,7 +16,7 @@ public:
 private:
     bool sdInitialized_ = false;
     SDL_Gamepad *gamepad_ = nullptr;
-    static constexpr int KJoystickDeadZone = 2000;
+    static constexpr int KJoystickDeadZone = 1000;
     ControllerState state_{};
 
     QTimer pollTimer_;
